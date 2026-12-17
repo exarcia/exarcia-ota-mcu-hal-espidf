@@ -19,9 +19,9 @@ ESP-IDF project.
 - ESP-IDF v5.3 or newer. The HAL uses
   `esp_https_ota_config_t.http_client_init_cb` and is developed against v5.3,
   v5.5 and v6.0.
-- v0.3.0 or newer of both components. Version 0.3.0 adds the corrected staged
-  version capture and the non-destructive NVS policy; LAYER 1 and LAYER 2 must
-  be built from matching versions.
+- v0.4.0 or newer of both components. Version 0.4.0 adds strict SemVer
+  provides/depends anti-rollback state in the `exarcia_state` namespace; LAYER 1
+  and LAYER 2 must be built from matching versions.
 - An `exarcia` NVS partition in the partition table. The HAL deliberately does
   not store Exarcia state in the application's default `nvs` partition.
 - Network connectivity already established by the application. The HAL does not
@@ -38,7 +38,7 @@ ESP-IDF project.
 ## 2. Add the component to a project
 
 Add `exarcia_hal_espidf` as a dependency in the project's
-`main/idf_component.yml`, using the v0.3.0 release. The component manager pulls
+`main/idf_component.yml`, using the v0.4.0 release. The component manager pulls
 `exarcia_ota` transitively, so you do not declare it separately.
 
 For local development, declare both components with `override_path` in the same
@@ -231,7 +231,7 @@ Parameter values can contain secrets such as MQTT passwords. They are stored in
 NVS in plaintext unless the Exarcia partition uses NVS encryption.
 
 The client never reboots for a parameter deployment and never changes the
-installed firmware version or rollback index. Device-file deployments are not
+installed firmware version. Provides/depends anti-rollback state is stored in the `exarcia_state` namespace and survives OTA reboots; the HAL must not erase it. Device-file deployments are not
 supported; the client advertises only firmware and parameter modes.
 
 ## 8. Firmware update behavior
